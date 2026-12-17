@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* Modo oscuro por clase (.dark en <html>), controlado por el botón de tema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------- Paleta
+   Marca Punto Tech: negro + rojo (#E60012) + blanco. */
+:root {
+  --fondo: #ffffff;
+  --superficie: #f6f6f7;
+  --superficie-2: #ececee;
+  --tarjeta: #ffffff;
+  --texto: #0b0b0c;
+  --texto-suave: #5f6168;
+  --borde: #e4e4e7;
+  --marca: #e60012;
+  --marca-fuerte: #c10010;
+  --marca-suave: #fff0f1;
+  --exito: #15803d;
+  --exito-suave: #ecfdf3;
+  --aviso: #b45309;
+  --aviso-suave: #fff7e8;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --fondo: #0a0a0b;
+  --superficie: #141416;
+  --superficie-2: #1d1d20;
+  --tarjeta: #141416;
+  --texto: #f4f4f5;
+  --texto-suave: #a1a1aa;
+  --borde: #27272a;
+  --marca: #ff1f2f;
+  --marca-fuerte: #e60012;
+  --marca-suave: #2a0d10;
+  --exito: #4ade80;
+  --exito-suave: #0f2417;
+  --aviso: #fbbf24;
+  --aviso-suave: #2a1f08;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tarjeta: var(--tarjeta);
+  --color-texto: var(--texto);
+  --color-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --color-marca: var(--marca);
+  --color-marca-fuerte: var(--marca-fuerte);
+  --color-marca-suave: var(--marca-suave);
+  --color-exito: var(--exito);
+  --color-exito-suave: var(--exito-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --shadow-tarjeta: var(--sombra);
+  --font-sans: var(--font-texto);
+  --font-display: var(--font-titulos);
+}
+
+@theme {
+  --animate-brillo: brillo 1.4s ease-in-out infinite;
+  --animate-aparecer: aparecer 0.35s ease-out both;
+  @keyframes brillo {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ---------------------------------------------------------------- Base */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  /* clip (no hidden): evita el desplazamiento lateral sin romper el header "sticky". */
+  overflow-x: clip;
+  background: var(--fondo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Transición suave entre páginas (View Transitions API, si el navegador la soporta). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Utilidades */
+@utility skeleton {
+  background: linear-gradient(90deg, var(--superficie) 25%, var(--superficie-2) 50%, var(--superficie) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-brillo);
+  border-radius: 0.5rem;
+}
+
+@utility sin-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility contenedor {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 64rem) { padding-inline: 1.5rem; }
+}
